@@ -261,6 +261,7 @@ class AndroidGhostlockRepository(context: Context) : GhostlockRepository {
                     }
                     if (safeModeEnabled) environment()["GHOSTLOCK_DISABLE_MODULES"] = "1"
                     if (!tcpRouteEnabled) environment()["GHOSTLOCK_TCP_ROUTE"] = "0"
+                    if (tcpRouteEnabled) environment()["GHOSTLOCK_ROUTE"] = "mcast"
                 }
             try {
                 runProcess(command, onLog = {}, captureOutput = false)
